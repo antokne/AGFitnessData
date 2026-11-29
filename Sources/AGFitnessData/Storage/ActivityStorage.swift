@@ -161,7 +161,7 @@ public class ActivityStorage {
 		// parse fit file
 		let fitReader = AGFitReader(fileUrl: url)
 		fitReader.read()
-		let messages = fitReader.messages
+		let messages = fitReader.fitDataProtocolMessages
 		
 		// create model record
 		newActivity = Activity(context: viewContext)
@@ -242,7 +242,7 @@ public class ActivityStorage {
 		// parse fit file
 		let fitReader = AGFitReader(fileUrl: activityURL)
 		fitReader.read()
-		let messages = fitReader.messages
+		let messages = fitReader.fitDataProtocolMessages
 		
 		let allDeviceInfoMessages = filterDeviceInfoMessages(messages: messages)
 		let lastUniqueDeviceInfoMessages = filterLastDeviceInfoMessagesWithSerialNo(deviceInfoMessages: allDeviceInfoMessages)
